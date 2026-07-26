@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block page_title %}Dashboard Financeiro{% endblock %}
+
+{% block head_extra %}
+<!-- Injeta o CSS do Dashboard apenas nesta página -->
+<link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}">
+
+{% endblock %}
+
+{% block content %}
+<!-- ==========================================
+     LINHA 1: KPIS PRINCIPAIS (RESUMO DO MÊS)
+     ========================================== -->
+<div class="dashboard-grid">
+    <!-- Card Saldo -->
+    <div class="dash-card">
+        <div class="dash-header">
+            <span class="dash-title">Saldo Previsto (Mês)</span>
+            <div class="dash-icon" style="background: #eff6ff; color: #3b82f6;"><i class='bx bx-wallet'></i></div>
+        </div>
+        <div class="dash-value" id="dash-saldo">R$ 0,00</div>
+        <div class="dash-footer">
+            <span style="color: var(--text-gray);">Receitas - Despesas</span>
+        </div>
+    </div>
+
+    <!-- Card Receitas -->
+    <div class="dash-card">
+        <div class="dash-header">
+            <span class="dash-title">Receitas (Mês)</span>
+            <div class="dash-icon" style="background: #dcfce7; color: #15803d;"><i class='bx bx-trending-up'></i></div>
+        </div>
+        <div class="dash-value" id="dash-receitas-mes" style="color: #15803d;">R$ 0,00</div>
+        <div class="dash-footer">
+            <span>Realizado: <strong id="dash-total-recebido">R$ 0,00</strong></span>
+        </div>
+    </div>
+
+    <!-- Card Despesas -->
+    <div class="dash-card">
+        <div class="dash-header">
+            <span class="dash-title">Despesas (Mês)</span>
+            <div class="dash-icon" style="background: #fee2e2; color: #b91c1c;"><i class='bx bx-trending-down'></i></div>
+        </div>
+        <div class="dash-value" id="dash-despesas-mes" style="color: #b91c1c;">R$ 0,00</div>
+        <div class="dash-footer">
+            <span>Realizado: <strong id="dash-total-pago">R$ 0,00</strong></span>
+        </div>
+    </div>
+
+    <!-- Card Alerta Inadimplência -->
+    <div class="dash-card" style="border-left: 4px solid #ef4444;">
+        <div class="dash-header">
+            <span class="dash-title">Contas Vencidas</span>
+            <div class="dash-icon" style="background: #fef2f2; color: #ef4444;"><i class='bx bx-error-circle'></i></div>
+        </div>
+        <div class="dash-value" id="dash-contas-vencidas">0</div>
+        <div class="dash-footer">
+            <span style="color: var(--text-gray);">Atenção requerida</span>
+            <button class="btn-link" onclick="abrirModalVencidas()">Ver Lista <i class='bx bx-right-arrow-alt'></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================
+     LINHA 2: GRÁFICOS E CATEGORIAS
+     ========================================== -->
+<div class="dashboard-row">
+    <!-- Área principal (Gráfico de Fluxo Mensal) -->
+    <!-- Área principal (Gráfico de Fluxo Mensal) -->
+    <div class="dash-card">
+        <div class="dash-header" style="border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
+            <span class="dash-title">Fluxo de Caixa (Últimos 12 Meses)</span>
+            <button class="btn-link" onclick="abrirModalRelatorio()"><i class='bx bx-bar-chart-alt-2'></i> Relatório Completo</button>
+        </div>
+        <!-- Contêiner do Canvas do Chart.js -->
+        <div style="flex: 1; padding-top: 16px; position: relative; min-height: 280px;">
+            <canvas id="graficoFluxoCaixa"></canvas>
+        </div>
+    </div>
+
+    <!-- Área lateral (Despesas por Categoria) -->
+    <div class="dash-card">
+        <div class="dash-header" style="border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
+            <span class="dash-title">Despesas por Categoria</span>
+        </div>
+        <div style="padding-top: 16px; display: flex; flex-direction: column; gap: 16px;" id="dash-lista-categorias">
+            <div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
+                    <span style="font-weight: 500; color: var(--text-dark);">Infraestrutura</span>
+                    <span style="color: var(--text-gray);">45%</span>
+                </div>
+                <div style="width: 100%; background: #f1f5f9; border-radius: 4px; height: 6px; overflow: hidden;">
+                    <div style="width: 45%; background: #016394; height: 100%; border-radius: 4px;"></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: auto; padding-top: 16px;">
+                 <button class="btn-link" style="margin: 0 auto;">Ver todas as categorias</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Importa os modais de detalhes do Dashboard -->
+{% include "modules/financeiro/dashboard/modals.html" %}
+
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/modules/financeiro/dashboard/main.js') }}"></script>
+{% endblock %}

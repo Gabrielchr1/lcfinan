@@ -1,0 +1,136 @@
+<!-- ========================================================
+     MODAL 1: CRIAR NOVA CONTA / RECORRÊNCIA
+     ======================================================== -->
+<div id="modal-receber" class="modal">
+    <div class="modal-content" style="max-width: 650px;">
+        <div class="modal-header">
+            <h3>Novo Lançamento a Receber</h3>
+            <span class="close-btn" onclick="fecharModalReceber()">&times;</span>
+        </div>
+        
+        <form id="form-receber">
+            <div class="form-row">
+                <!-- Autocomplete de Cliente -->
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <input type="text" id="cliente_nome" list="lista-clientes" required placeholder="Digite para buscar..." autocomplete="off">
+                    <datalist id="lista-clientes"></datalist>
+                    <!-- Campo oculto que guardará o ID real para o banco de dados -->
+                    <input type="hidden" id="cliente_id">
+                </div>
+                
+                <!-- Autocomplete de Categoria -->
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <input type="text" id="categoria_nome" list="lista-categorias" required placeholder="Digite para buscar..." autocomplete="off">
+                    <datalist id="lista-categorias"></datalist>
+                    <!-- Campo oculto que guardará o ID real para o banco de dados -->
+                    <input type="hidden" id="categoria_id">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Descrição do Recebimento</label>
+                <input type="text" id="descricao" required placeholder="Ex: Desenvolvimento de Software">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Valor (R$)</label>
+                    <input type="number" id="valor" step="0.01" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Primeiro Vencimento</label>
+                    <input type="date" id="data_vencimento" required>
+                </div>
+            </div>
+
+            <!-- Bloco de Recorrência -->
+            <div class="form-row" style="background: #f8fafc; padding: 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Repetição</label>
+                    <select id="recorrencia_tipo" style="width: 100%; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 14px; background: #ffffff; color: #0f172a; outline: none;">
+                        <option value="NENHUMA">À vista (Sem repetição)</option>
+                        <option value="MENSAL">Mensal</option>
+                        <option value="BIMESTRAL">Bimestral</option>
+                        <option value="TRIMESTRAL">Trimestral</option>
+                        <option value="SEMESTRAL">Semestral</option>
+                        <option value="ANUAL">Anual</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Qtd. de Parcelas</label>
+                    <input type="number" id="total_parcelas" value="1" min="1" required style="background: #ffffff;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Observações (Opcional)</label>
+                <input type="text" id="observacoes" placeholder="Detalhes adicionais...">
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="fecharModalReceber()">Cancelar</button>
+                <button type="submit" class="btn-primary">Salvar Lançamento</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========================================================
+     MODAL 2: REGISTRAR PAGAMENTO (BAIXA)
+     ======================================================== -->
+<div id="modal-pagamento" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <div class="modal-header">
+            <h3>Registrar Recebimento</h3>
+            <span class="close-btn" onclick="fecharModalPagamento()">&times;</span>
+        </div>
+        
+        <form id="form-pagamento">
+            <!-- Campo Oculto para identificar a conta -->
+            <input type="hidden" id="pagamento_conta_id">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Data do Pagamento</label>
+                    <input type="date" id="data_pagamento" required>
+                </div>
+                <div class="form-group">
+                    <label>Forma de Pagamento</label>
+                    <select id="forma_pagamento" required style="width: 100%; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 14px; background: #f8fafc; color: #0f172a; outline: none;">
+                        <option value="PIX">PIX</option>
+                        <option value="BOLETO">Boleto</option>
+                        <option value="CARTAO">Cartão de Crédito</option>
+                        <option value="DINHEIRO">Dinheiro</option>
+                        <option value="TRANSFERENCIA">Transferência Bancária</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Desconto (R$)</label>
+                    <input type="number" id="desconto" step="0.01" value="0.00" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label style="color: #ef4444;">Juros / Multa (R$)</label>
+                    <input type="number" id="juros" step="0.01" value="0.00" placeholder="0.00">
+                    <!-- O campo multa do backend pode ser consolidado aqui visualmente ou separado. Vamos usar o juros para representar acréscimos -->
+                    <input type="hidden" id="multa" value="0"> 
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Valor Total Recebido (R$)</label>
+                <!-- Destaque visual para o valor pago -->
+                <input type="number" id="valor_pago" step="0.01" required placeholder="0.00" style="font-weight: bold; font-size: 18px; color: #15803d; background: #dcfce7; border-color: #bbf7d0;">
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="fecharModalPagamento()">Cancelar</button>
+                <button type="submit" class="btn-primary" style="background: #15803d; box-shadow: 0 4px 12px rgba(21, 128, 61, 0.2);">Confirmar Baixa</button>
+            </div>
+        </form>
+    </div>
+</div>

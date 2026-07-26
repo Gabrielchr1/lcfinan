@@ -1,0 +1,110 @@
+/* app/static/css/style.css */
+:root {
+    /* Cores Globais da Aplicação */
+    --bg-main: #f1f5f9; 
+    --text-dark: #0f172a;
+    --text-gray: #64748b;
+    
+    /* Padrões Visuais */
+    --radius-float: 20px;
+    --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.04);
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* =========================================
+   ÁREA PRINCIPAL (MAIN CONTENT)
+   ========================================= */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 16px 16px 16px 16px; 
+    gap: 8px; /* Reduzido o gap já que não temos mais a topbar grossa */
+}
+
+/* Título Discreto */
+.page-header {
+    padding: 8px 12px;
+}
+
+.page-header h2 {
+    font-size: 15px; /* Fonte menor e discreta */
+    font-weight: 500;
+    color: var(--text-gray);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Área de Conteúdo Scrollável */
+.content-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    border-radius: var(--radius-float);
+    padding: 4px 4px 32px 4px; 
+}
+
+/* Scrollbar customizado */
+.content-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+.content-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+.content-wrapper::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+.content-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* =========================================
+   COMPONENTES GENÉRICOS (CARDS)
+   ========================================= */
+.card {
+    background: #ffffff;
+    border-radius: var(--radius-float);
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(0,0,0,0.015);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+}
+
+.card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-dark);
+}
+
+.card p {
+    font-size: 14.5px;
+    color: var(--text-gray);
+    line-height: 1.6;
+}

@@ -1,0 +1,55 @@
+<!-- app/templates/base.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard - LC Energia CRM{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- CSS Modular via FastAPI -->
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v=15">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}?v=15">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/sidebar.css') }}?v=10">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}?v=10">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Importando o módulo do Sidebar -->
+        {% include "sidebar.html" %}
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+            
+            <!-- Título Discreto da Página -->
+            <div class="page-header">
+                <h2>{% block page_title %}Dashboard Geral{% endblock %}</h2> 
+            </div>
+
+            <div class="content-wrapper">
+                <!-- ÁREA DINÂMICA: As outras telas serão injetadas aqui -->
+                {% block content %}
+                <div class="card">
+                    <h3>Bem-vindo ao CRM LC Energia</h3>
+                    <p>Estrutura modular configurada com sucesso. O Jinja2 fará a renderização dos módulos aqui dentro.</p>
+                </div>
+                {% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <!-- JS Modular via FastAPI -->
+    <script src="{{ url_for('static', path='js/main.js') }}?v=7"></script>
+    <script src="{{ url_for('static', path='js/sidebar.js') }}?v=7"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

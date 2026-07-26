@@ -1,0 +1,86 @@
+<!-- app/templates/clientes.html -->
+{% extends "base.html" %}
+
+{% block page_title %}Gestão de Clientes{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="page-actions">
+        <h3>Lista de Clientes</h3>
+        <button class="btn-primary" onclick="abrirModal()">
+            <i class='bx bx-plus'></i> Novo Cliente
+        </button>
+    </div>
+
+    <table class="data-table" id="tabela-clientes">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Documento</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Preenchido via JavaScript -->
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal de Cadastro/Edição -->
+<div id="modal-cliente" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">Novo Cliente</h3>
+            <span class="close-btn" onclick="fecharModal()">&times;</span>
+        </div>
+        
+        <form id="form-cliente" onsubmit="salvarCliente(event)">
+            <input type="hidden" id="cliente_id">
+            
+            <div class="form-group">
+                <label>Nome / Razão Social</label>
+                <input type="text" id="nome" required placeholder="Ex: Empresa Silva Ltda">
+            </div>
+            
+            <div class="form-group">
+                <label>CPF / CNPJ</label>
+                <input type="text" id="documento" required placeholder="000.000.000-00">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="contato@empresa.com">
+                </div>
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input type="text" id="telefone" placeholder="(00) 00000-0000">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Endereço Completo</label>
+                <input type="text" id="endereco" placeholder="Rua, Número, Bairro, Cidade - UF">
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="monitoramento_ativo" checked>
+                <label for="monitoramento_ativo">Monitoramento Ativo</label>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="fecharModal()">Cancelar</button>
+                <button type="submit" class="btn-primary">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/modules/clientes/clientes.js') }}?v=3"></script>
+{% endblock %}

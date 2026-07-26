@@ -1,0 +1,252 @@
+/* app/static/css/clientes.css */
+
+/* =========================================
+   CABEÇALHO DA PÁGINA (AÇÕES)
+   ========================================= */
+.page-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+/* =========================================
+   BOTÕES
+   ========================================= */
+.btn-primary { 
+    background: #1e293b; /* Tom escuro elegante combinando com o sidebar */
+    color: white; 
+    border: none; 
+    padding: 10px 18px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    transition: all 0.2s ease; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.15);
+}
+.btn-primary:hover { 
+    background: #0f172a; 
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(30, 41, 59, 0.25);
+}
+
+.btn-secondary { 
+    background: #f1f5f9; 
+    color: var(--text-gray); 
+    border: none; 
+    padding: 10px 18px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    transition: all 0.2s ease; 
+    font-size: 14px;
+    font-weight: 500;
+}
+.btn-secondary:hover { 
+    background: #e2e8f0; 
+    color: var(--text-dark);
+}
+
+/* =========================================
+   TABELA
+   ========================================= */
+.data-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    text-align: left; 
+    font-size: 14px;
+}
+.data-table th { 
+    padding: 14px 12px; 
+    color: var(--text-gray); 
+    font-weight: 500; 
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e2e8f0; 
+}
+.data-table td { 
+    padding: 16px 12px; 
+    border-bottom: 1px solid #f1f5f9; 
+    color: var(--text-dark); 
+    vertical-align: middle;
+    transition: background 0.2s ease;
+}
+.data-table tbody tr:hover td {
+    background-color: #f8fafc; /* Fundo sutil ao passar o mouse */
+}
+.data-table tbody tr:last-child td {
+    border-bottom: none; /* Remove a borda da última linha */
+}
+
+/* =========================================
+   STATUS BADGES E AÇÕES
+   ========================================= */
+.status-badge { 
+    padding: 6px 12px; 
+    border-radius: 20px; 
+    font-size: 12px; 
+    font-weight: 500; 
+    display: inline-block;
+}
+.status-active { 
+    background: #dcfce7; 
+    color: #15803d; 
+}
+.status-inactive { 
+    background: #fee2e2; 
+    color: #b91c1c; 
+}
+
+.action-btn { 
+    background: none; 
+    border: none; 
+    font-size: 18px; 
+    cursor: pointer; 
+    color: var(--text-gray); 
+    padding: 8px; 
+    transition: all 0.2s ease; 
+    border-radius: 8px; 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.action-btn:hover { 
+    color: #1e293b; 
+    background: #f1f5f9; 
+}
+.action-btn.delete:hover { 
+    color: #ef4444; 
+    background: #fef2f2; 
+}
+
+/* =========================================
+   MODAL FLUTUANTE
+   ========================================= */
+.modal { 
+    display: none; 
+    position: fixed; 
+    z-index: 100; 
+    left: 0; top: 0; 
+    width: 100%; height: 100%; 
+    background-color: rgba(15, 23, 42, 0.4); /* Fundo escurecido sofisticado */
+    backdrop-filter: blur(4px); /* Efeito de desfoque elegante */
+    align-items: center; 
+    justify-content: center; 
+    padding: 20px; 
+}
+
+.modal-content { 
+    background: white; 
+    padding: 32px 40px; 
+    border-radius: var(--radius-float); 
+    width: 100%; 
+    max-width: 600px; 
+    max-height: 90vh; 
+    overflow-y: auto; 
+    box-shadow: var(--shadow-float); 
+    animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 28px; 
+}
+.modal-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+.close-btn { 
+    font-size: 24px; 
+    cursor: pointer; 
+    color: var(--text-gray); 
+    line-height: 1; 
+    transition: color 0.2s;
+}
+.close-btn:hover { color: var(--text-dark); }
+
+/* =========================================
+   FORMULÁRIOS
+   ========================================= */
+.form-group { 
+    display: flex; 
+    flex-direction: column; 
+    margin-bottom: 20px; 
+    gap: 6px; 
+}
+.form-row {
+    display: flex;
+    gap: 16px;
+    width: 100%; /* Garante que a linha respeite o limite do modal */
+}
+.form-row .form-group {
+    flex: 1;
+    min-width: 0; /* IMPEDIMENTO DE OVERFLOW: Permite que o flexbox encolha o campo se necessário */
+}
+
+.form-group label { 
+    font-size: 13px; 
+    font-weight: 500; 
+    color: var(--text-gray); 
+}
+.form-group input { 
+    width: 100%; /* FORÇA O INPUT A CABER NA CAIXA */
+    padding: 12px 14px; 
+    border: 1px solid #e2e8f0; 
+    border-radius: 10px; 
+    font-family: inherit; 
+    font-size: 14px; 
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+    background: #f8fafc;
+}
+.form-group input:hover {
+    border-color: #cbd5e1;
+}
+.form-group input:focus { 
+    outline: none; 
+    border-color: #3b82f6; 
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); 
+}
+
+/* Checkbox estilizado */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #1e293b; /* Pinta a checkbox ativa com a cor primária */
+    cursor: pointer;
+}
+.checkbox-group label {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.modal-footer { 
+    display: flex; 
+    justify-content: flex-end; 
+    gap: 12px; 
+    margin-top: 32px; 
+    border-top: 1px solid #f1f5f9; 
+    padding-top: 24px; 
+}

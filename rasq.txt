@@ -1,0 +1,15 @@
+
+git add .
+
+git commit -m "Primeiro commit"
+
+
+
+
+alembic init alembic
+
+alembic revision --autogenerate -m "tabela_clientes"
+
+alembic upgrade head
+
+uvicorn app.main:app --reload

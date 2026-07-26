@@ -1,0 +1,81 @@
+<!-- app/templates/sidebar.html -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-brand logo-text">
+            LC Energia
+        </div>
+        <button id="toggle-btn" class="toggle-btn" aria-label="Toggle Sidebar">
+            <i class='bx bx-chevron-left'></i>
+        </button>
+    </div>
+
+    <ul class="sidebar-nav">
+        <!-- Seu HTML começa aqui -->
+        <li class="nav-title">Administração</li>
+
+        <li class="nav-item">
+            <a href="#" class="nav-link has-submenu">
+                <i class='bx bx-line-chart nav-icon'></i>
+                <span class="nav-text">Financeiro</span>
+                <i class='bx bx-chevron-down arrow-icon'></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="/financeiro/dashboard" class="submenu-link"><span class="submenu-bullet"></span> Dashboard</a></li>
+                <li><a href="/financeiro/pagar" class="submenu-link"><span class="submenu-bullet"></span> Contas a pagar</a></li>
+                <li><a href="/financeiro/receber" class="submenu-link"><span class="submenu-bullet"></span> Contas a receber</a></li>
+                <li><a href="/financeiro/categorias" class="submenu-link"><span class="submenu-bullet"></span> Categorias</a></li>
+            </ul>
+        </li>
+
+        <li class="nav-title">Gestão</li>
+
+        <li class="nav-item">
+            <a href="#" class="nav-link has-submenu">
+                <i class='bx bx-user nav-icon'></i>
+                <span class="nav-text">Cadastros</span>
+                <i class='bx bx-chevron-down arrow-icon'></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="/clientes" class="submenu-link"><span class="submenu-bullet"></span> Clientes</a></li>
+                <li><a href="#" class="submenu-link"><span class="submenu-bullet"></span> Fornecedores</a></li>
+                <li><a href="#" class="submenu-link"><span class="submenu-bullet"></span> Contas Bancárias</a></li>
+            </ul>
+        </li>
+
+        <li class="nav-title">Integrações</li>
+
+        <li class="nav-item">
+            <a href="#" class="nav-link has-submenu">
+                <i class='bx bx-building-house nav-icon'></i> 
+                <span class="nav-text">Bancos</span>
+                <i class='bx bx-chevron-down arrow-icon'></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="#" class="submenu-link"><span class="submenu-bullet"></span> EM BREVE!</a></li>
+            </ul>
+        </li>
+        
+        <li class="nav-title">Sistema</li>
+        
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class='bx bx-buildings nav-icon'></i>
+                <span class="nav-text">Empresas</span>
+            </a>
+        </li>
+    </ul>
+
+    <!-- Rodapé do Sidebar com Perfil e Logout -->
+    <div class="sidebar-footer">
+        <div class="user-profile">
+            <div class="avatar">LC</div>
+            <div class="user-details">
+                <span class="user-name">Lucas</span>
+                <span class="user-role">Administrador</span>
+            </div>
+        </div>
+        <a href="#" class="logout-btn" title="Sair do Sistema">
+            <i class='bx bx-log-out'></i>
+        </a>
+    </div>
+</aside>

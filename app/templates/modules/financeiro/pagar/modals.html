@@ -1,0 +1,126 @@
+<!-- ========================================================
+     MODAL 1: CRIAR NOVA DESPESA / RECORRÊNCIA
+     ======================================================== -->
+<div id="modal-pagar" class="modal">
+    <div class="modal-content" style="max-width: 650px;">
+        <div class="modal-header">
+            <h3>Nova Despesa</h3>
+            <span class="close-btn" onclick="fecharModalPagar()">&times;</span>
+        </div>
+        
+        <form id="form-pagar">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Fornecedor (ID por enquanto)</label>
+                    <input type="number" id="fornecedor_id" required placeholder="Ex: 1">
+                </div>
+                <div class="form-group">
+                    <label>Categoria (ID por enquanto)</label>
+                    <input type="number" id="categoria_id" required placeholder="Ex: 3">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Descrição da Despesa</label>
+                <input type="text" id="descricao" required placeholder="Ex: Conta de Energia">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Valor (R$)</label>
+                    <input type="number" id="valor" step="0.01" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Primeiro Vencimento</label>
+                    <input type="date" id="data_vencimento" required>
+                </div>
+            </div>
+
+            <!-- Bloco de Recorrência -->
+            <div class="form-row" style="background: #f8fafc; padding: 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Repetição</label>
+                    <select id="recorrencia_tipo" style="width: 100%; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 14px; background: #ffffff; color: #0f172a; outline: none;">
+                        <option value="NENHUMA">À vista (Sem repetição)</option>
+                        <option value="MENSAL">Mensal</option>
+                        <option value="BIMESTRAL">Bimestral</option>
+                        <option value="TRIMESTRAL">Trimestral</option>
+                        <option value="SEMESTRAL">Semestral</option>
+                        <option value="ANUAL">Anual</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Qtd. de Parcelas</label>
+                    <input type="number" id="total_parcelas" value="1" min="1" required style="background: #ffffff;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Observações (Opcional)</label>
+                <input type="text" id="observacoes" placeholder="Detalhes adicionais...">
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="fecharModalPagar()">Cancelar</button>
+                <button type="submit" class="btn-primary">Salvar Despesa</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========================================================
+     MODAL 2: REGISTRAR PAGAMENTO AO FORNECEDOR (BAIXA)
+     ======================================================== -->
+<div id="modal-baixa-pagar" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <div class="modal-header">
+            <h3>Registrar Pagamento</h3>
+            <span class="close-btn" onclick="fecharModalBaixaPagar()">&times;</span>
+        </div>
+        
+        <form id="form-baixa-pagar">
+            <!-- Campo Oculto para identificar a conta -->
+            <input type="hidden" id="baixa_conta_id">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Data do Pagamento</label>
+                    <input type="date" id="baixa_data_pagamento" required>
+                </div>
+                <div class="form-group">
+                    <label>Forma de Pagamento</label>
+                    <select id="baixa_forma_pagamento" required style="width: 100%; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 14px; background: #f8fafc; color: #0f172a; outline: none;">
+                        <option value="PIX">PIX</option>
+                        <option value="BOLETO">Boleto</option>
+                        <option value="CARTAO">Cartão de Crédito</option>
+                        <option value="DINHEIRO">Dinheiro</option>
+                        <option value="TRANSFERENCIA">Transferência Bancária</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Desconto (R$)</label>
+                    <input type="number" id="baixa_desconto" step="0.01" value="0.00" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label style="color: #ef4444;">Juros / Multa (R$)</label>
+                    <input type="number" id="baixa_juros" step="0.01" value="0.00" placeholder="0.00">
+                    <input type="hidden" id="baixa_multa" value="0"> 
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Valor Total Pago (R$)</label>
+                <!-- Destaque visual em tom de vermelho suave para despesas -->
+                <input type="number" id="baixa_valor_pago" step="0.01" required placeholder="0.00" style="font-weight: bold; font-size: 18px; color: #b91c1c; background: #fee2e2; border-color: #fecaca;">
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="fecharModalBaixaPagar()">Cancelar</button>
+                <button type="submit" class="btn-primary" style="background: #b91c1c; box-shadow: 0 4px 12px rgba(185, 28, 28, 0.2);">Confirmar Pagamento</button>
+            </div>
+        </form>
+    </div>
+</div>

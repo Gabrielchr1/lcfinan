@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block page_title %}Categorias Financeiras{% endblock %}
+
+{% block content %}
+<!-- Reaproveitamos o clientes.css pois a estrutura visual das tabelas e modais é a mesma -->
+<div class="card">
+    <div class="page-actions">
+        <h3>Lista de Categorias</h3>
+        <button class="btn-primary" onclick="abrirModalCategoria()">
+            <i class='bx bx-plus'></i> Nova Categoria
+        </button>
+    </div>
+
+    <table class="data-table" id="tabela-categorias">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Preenchido via JavaScript (main.js) -->
+        </tbody>
+    </table>
+</div>
+
+<!-- Injetando o arquivo de modais separadamente -->
+{% include "modules/financeiro/categorias/modals.html" %}
+
+{% endblock %}
+
+{% block scripts %}
+<!-- type="module" é obrigatório pois usamos import/export no JS -->
+<script type="module" src="{{ url_for('static', path='js/modules/financeiro/categorias/main.js') }}"></script>
+{% endblock %}

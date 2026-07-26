@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block page_title %}Contas a Receber{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <div class="page-actions">
+        <h3>Lançamentos a Receber</h3>
+        <button class="btn-primary" onclick="abrirModalReceber()">
+            <i class='bx bx-plus'></i> Novo Recebimento
+        </button>
+    </div>
+
+    <!-- Tabela principal -->
+    <table class="data-table" id="tabela-receber">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Descrição</th>
+                <th>Vencimento</th>
+                <th>Valor Final</th>
+                <th>Status</th>
+                <th>Pagamento</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Preenchido via JavaScript -->
+        </tbody>
+    </table>
+</div>
+
+<!-- Importa os modais de cadastro e baixa -->
+{% include "modules/financeiro/receber/modals.html" %}
+
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/modules/financeiro/receber/main.js') }}"></script>
+{% endblock %}

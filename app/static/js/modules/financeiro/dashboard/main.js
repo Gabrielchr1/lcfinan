@@ -110,41 +110,63 @@ async function carregarCategorias() {
 // ==========================================
 // GRÁFICO DE FLUXO DE CAIXA (CHART.JS)
 // ==========================================
+let chartFluxoCaixa = null; // Variável global para guardar a instância do gráfico
+
 function renderizarGraficoFluxo() {
     const ctx = document.getElementById('graficoFluxoCaixa');
     if (!ctx) return;
 
-    // Dados fictícios projetando crescimento
+    // Se o gráfico já existe, nós o destruímos antes de criar outro (útil para quando muda o tema)
+    if (chartFluxoCaixa) {
+        chartFluxoCaixa.destroy();
+    }
+
+    // 1. Descobre qual é o tema atual para ajustar as cores das fontes e das linhas
+    const isDark = document.body.classList.contains('dark-theme');
+    const textColor = isDark ? '#94a3b8' : '#64748b'; // Cinza claro no dark, cinza escuro no light
+    const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.04)'; // Linhas super discretas
+
+    // Dados fictícios
     const meses = ['Ago', 'Set', 'Out', 'Nov', 'Dez', 'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul'];
     const receitasMock = [42000, 48000, 45000, 55000, 72000, 68000, 75000, 82000, 79000, 88000, 95000, 105000];
     const despesasMock = [35000, 38000, 40000, 42000, 58000, 52000, 54000, 60000, 58000, 65000, 70000, 72000];
 
-    new Chart(ctx, {
-        type: 'bar', // Tipo barra dupla
+    chartFluxoCaixa = new Chart(ctx, {
+        type: 'bar', 
         data: {
             labels: meses,
             datasets: [
                 {
                     label: 'Receitas',
                     data: receitasMock,
-                    backgroundColor: '#15803d', // Verde LC Energia
-                    borderRadius: 4,
-                    barPercentage: 0.7,
-                    categoryPercentage: 0.8
+                    // Cor verde mais suave e elegante (com transparência)
+                    backgroundColor: isDark ? 'rgba(34, 197, 94, 0.85)' : 'rgba(21, 128, 61, 0.75)', 
+                    hoverBackgroundColor: isDark ? '#22c55e' : '#15803d',
+                    borderRadius: 6, // Cantos mais arredondados
+                    borderSkipped: false, // Arredonda a base também
+                    barPercentage: 0.55, // Barras mais finas
+                    categoryPercentage: 0.7
                 },
                 {
                     label: 'Despesas',
                     data: despesasMock,
-                    backgroundColor: '#ef4444', // Vermelho alerta
-                    borderRadius: 4,
-                    barPercentage: 0.7,
-                    categoryPercentage: 0.8
+                    // Cor vermelha mais suave e elegante
+                    backgroundColor: isDark ? 'rgba(244, 63, 94, 0.85)' : 'rgba(225, 29, 72, 0.75)',
+                    hoverBackgroundColor: isDark ? '#f43f5e' : '#e11d48',
+                    borderRadius: 6,
+                    borderSkipped: false,
+                    barPercentage: 0.55,
+                    categoryPercentage: 0.7
                 }
             ]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            interaction: {
+                mode: 'index', // Ao passar o mouse, mostra receitas e despesas juntas no tooltip
+                intersect: false,
+            },
             plugins: {
                 legend: {
                     position: 'top',
@@ -152,13 +174,22 @@ function renderizarGraficoFluxo() {
                     labels: {
                         usePointStyle: true,
                         boxWidth: 8,
-                        font: { family: "'Poppins', sans-serif", size: 12 }
+                        boxHeight: 8,
+                        color: textColor, // Cor da fonte ajustável ao tema
+                        font: { family: "'Poppins', sans-serif", size: 12, weight: 500 }
                     }
                 },
                 tooltip: {
-                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                    titleFont: { family: "'Poppins', sans-serif" },
-                    bodyFont: { family: "'Poppins', sans-serif" },
+                    backgroundColor: isDark ? 'rgba(15, 23, 42, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+                    titleColor: isDark ? '#f8fafc' : '#0f172a',
+                    bodyColor: isDark ? '#cbd5e1' : '#475569',
+                    borderColor: isDark ? '#334155' : '#e2e8f0',
+                    borderWidth: 1,
+                    padding: 12,
+                    boxPadding: 6,
+                    usePointStyle: true,
+                    titleFont: { family: "'Poppins', sans-serif", size: 13, weight: 600 },
+                    bodyFont: { family: "'Poppins', sans-serif", size: 12 },
                     callbacks: {
                         label: function(context) {
                             let label = context.dataset.label || '';
@@ -174,21 +205,28 @@ function renderizarGraficoFluxo() {
             scales: {
                 y: {
                     beginAtZero: true,
-                    grid: { color: '#f1f5f9', drawBorder: false },
+                    border: { display: false }, // Remove a linha dura do eixo Y
+                    grid: { 
+                        color: gridColor, 
+                        drawTicks: false, // Remove os tracinhos para fora do gráfico
+                        borderDash: [5, 5] // Deixa a linha do fundo pontilhada
+                    },
                     ticks: {
+                        color: textColor,
+                        padding: 10,
                         font: { family: "'Poppins', sans-serif", size: 11 },
-                        color: '#64748b',
                         callback: function(value) {
-                            // Resume valores grandes para "K" (Ex: 100.000 vira 100k)
                             return value >= 1000 ? (value / 1000) + 'k' : value;
                         }
                     }
                 },
                 x: {
-                    grid: { display: false, drawBorder: false },
+                    border: { display: false },
+                    grid: { display: false }, // Remove as linhas verticais do fundo
                     ticks: {
-                        font: { family: "'Poppins', sans-serif", size: 12 },
-                        color: '#64748b'
+                        color: textColor,
+                        padding: 10,
+                        font: { family: "'Poppins', sans-serif", size: 12 }
                     }
                 }
             }

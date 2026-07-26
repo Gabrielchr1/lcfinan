@@ -15,12 +15,28 @@
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 
     <!-- CSS Modular via FastAPI -->
-    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v=15">
-    <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}?v=15">
-    <link rel="stylesheet" href="{{ url_for('static', path='css/sidebar.css') }}?v=10">
-    <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}?v=10">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v=17">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}?v=17">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/sidebar.css') }}?v=17">
+    
+    <!-- BLOQUEIA ANIMAÇÕES NO CARREGAMENTO (Evita o piscar branco) -->
+    <style>
+        .preload, .preload * {
+            transition: none !important;
+        }
+    </style>
+
+    {% block head_extra %}{% endblock %}
 </head>
-<body>
+<!-- A classe 'preload' impede que o CSS faça transições ao carregar -->
+<body class="preload">
+
+    <!-- SCRIPT ANTI-PISCAR: Aplica o dark mode antes do navegador desenhar a tela -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+    </script>
 
     <div class="app-container">
         
@@ -51,5 +67,47 @@
     <script src="{{ url_for('static', path='js/main.js') }}?v=7"></script>
     <script src="{{ url_for('static', path='js/sidebar.js') }}?v=7"></script>
     {% block scripts %}{% endblock %}
+
+    <!-- ==========================================
+         LÓGICA GLOBAL DO TEMA ESCURO E PRELOAD
+         ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (themeToggleBtn && themeIcon) {
+                // 1. Atualiza apenas o ÍCONE (A cor já foi aplicada pelo script do topo)
+                if (document.body.classList.contains('dark-theme')) {
+                    themeIcon.classList.replace('bx-moon', 'bx-sun');
+                }
+
+                // 2. Evento de clique para alternar
+                themeToggleBtn.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    document.body.classList.toggle('dark-theme');
+                    
+                    // 3. Troca o ícone e salva no LocalStorage
+                    if (document.body.classList.contains('dark-theme')) {
+                        themeIcon.classList.replace('bx-moon', 'bx-sun');
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        themeIcon.classList.replace('bx-sun', 'bx-moon');
+                        localStorage.setItem('theme', 'light');
+                    }
+
+                    // Avisa o gráfico para se redesenhar (se estivermos no Dashboard)
+                    if (typeof renderizarGraficoFluxo === 'function') renderizarGraficoFluxo();
+                });
+            }
+
+            // =======================================================
+            // LIBERA AS ANIMAÇÕES (Remove a trava anti-piscar)
+            // =======================================================
+            setTimeout(() => {
+                document.body.classList.remove('preload');
+            }, 100);
+        });
+    </script>
 </body>
 </html>

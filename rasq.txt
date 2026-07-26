@@ -13,3 +13,4 @@ alembic revision --autogenerate -m "tabela_clientes"
 alembic upgrade head
 
 uvicorn app.main:app --reload
+

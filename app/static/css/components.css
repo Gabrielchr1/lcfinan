@@ -1,4 +1,4 @@
-/* app/static/css/clientes.css */
+/* app/static/css/components.css */
 
 /* =========================================
    CABEÇALHO DA PÁGINA (AÇÕES)
@@ -14,7 +14,7 @@
    BOTÕES
    ========================================= */
 .btn-primary { 
-    background: #1e293b; /* Tom escuro elegante combinando com o sidebar */
+    background: #1e293b; 
     color: white; 
     border: none; 
     padding: 10px 18px; 
@@ -76,10 +76,10 @@
     transition: background 0.2s ease;
 }
 .data-table tbody tr:hover td {
-    background-color: #f8fafc; /* Fundo sutil ao passar o mouse */
+    background-color: #f8fafc; 
 }
 .data-table tbody tr:last-child td {
-    border-bottom: none; /* Remove a borda da última linha */
+    border-bottom: none; 
 }
 
 /* =========================================
@@ -132,8 +132,8 @@
     z-index: 100; 
     left: 0; top: 0; 
     width: 100%; height: 100%; 
-    background-color: rgba(15, 23, 42, 0.4); /* Fundo escurecido sofisticado */
-    backdrop-filter: blur(4px); /* Efeito de desfoque elegante */
+    background-color: rgba(15, 23, 42, 0.4); 
+    backdrop-filter: blur(4px); 
     align-items: center; 
     justify-content: center; 
     padding: 20px; 
@@ -177,7 +177,7 @@
 .close-btn:hover { color: var(--text-dark); }
 
 /* =========================================
-   FORMULÁRIOS
+   FORMULÁRIOS (Inputs, Selects, Textareas)
    ========================================= */
 .form-group { 
     display: flex; 
@@ -188,11 +188,11 @@
 .form-row {
     display: flex;
     gap: 16px;
-    width: 100%; /* Garante que a linha respeite o limite do modal */
+    width: 100%; 
 }
 .form-row .form-group {
     flex: 1;
-    min-width: 0; /* IMPEDIMENTO DE OVERFLOW: Permite que o flexbox encolha o campo se necessário */
+    min-width: 0; 
 }
 
 .form-group label { 
@@ -200,8 +200,12 @@
     font-weight: 500; 
     color: var(--text-gray); 
 }
-.form-group input { 
-    width: 100%; /* FORÇA O INPUT A CABER NA CAIXA */
+
+/* Expandido para cobrir select e textarea também */
+.form-group input,
+.form-group select,
+.form-group textarea { 
+    width: 100%; 
     padding: 12px 14px; 
     border: 1px solid #e2e8f0; 
     border-radius: 10px; 
@@ -210,15 +214,25 @@
     color: var(--text-dark);
     transition: all 0.2s ease;
     background: #f8fafc;
+    outline: none; /* Remove a borda azul padrão dos navegadores */
 }
-.form-group input:hover {
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
     border-color: #cbd5e1;
 }
-.form-group input:focus { 
-    outline: none; 
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { 
     border-color: #3b82f6; 
     background: #ffffff;
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); 
+}
+
+/* Ajuste específico para selects, caso queira tirar o background cinza padrão do Windows */
+.form-group select {
+    cursor: pointer;
+    appearance: none; /* Remove a setinha padrão feia para aplicar uma mais moderna se quiser depois */
 }
 
 /* Checkbox estilizado */
@@ -232,7 +246,7 @@
 .checkbox-group input[type="checkbox"] {
     width: 18px;
     height: 18px;
-    accent-color: #1e293b; /* Pinta a checkbox ativa com a cor primária */
+    accent-color: #1e293b; 
     cursor: pointer;
 }
 .checkbox-group label {

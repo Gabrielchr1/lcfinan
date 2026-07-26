@@ -2,7 +2,7 @@
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
         <div class="sidebar-brand logo-text">
-            LC Energia
+            Finance PRO
         </div>
         <button id="toggle-btn" class="toggle-btn" aria-label="Toggle Sidebar">
             <i class='bx bx-chevron-left'></i>
@@ -65,17 +65,24 @@
         </li>
     </ul>
 
-    <!-- Rodapé do Sidebar com Perfil e Logout -->
+    <!-- Rodapé do Sidebar com Perfil, Tema e Logout -->
     <div class="sidebar-footer">
         <div class="user-profile">
             <div class="avatar">LC</div>
             <div class="user-details">
-                <span class="user-name">Lucas</span>
+                <span class="user-name">Gabriel</span>
                 <span class="user-role">Administrador</span>
             </div>
         </div>
-        <a href="#" class="logout-btn" title="Sair do Sistema">
-            <i class='bx bx-log-out'></i>
-        </a>
+        
+        <!-- Agrupamento das ações do rodapé -->
+        <div style="display: flex; align-items: center; gap: 4px;">
+            <button id="theme-toggle" class="logout-btn" title="Alternar Tema" style="background: transparent; border: none; padding: 8px; cursor: pointer;">
+                <i class='bx bx-moon' id="theme-icon"></i>
+            </button>
+            <a href="#" class="logout-btn" title="Sair do Sistema">
+                <i class='bx bx-log-out'></i>
+            </a>
+        </div>
     </div>
 </aside>
